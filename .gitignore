@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.ipynb_checkpoints/
+.quarto/
+*_files/
+*.quarto_ipynb
+.DS_Store
+.vscode/
+data/*
+!data/.gitkeep
+output/*
+!output/.gitkeep

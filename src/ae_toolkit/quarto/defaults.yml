@@ -1,0 +1,13 @@
+date-format: "MMMM D, YYYY"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+    fig-width: 8.5
+    mermaid:
+      theme: neutral
+execute:
+  fig-format: svg
