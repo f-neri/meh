@@ -5,9 +5,17 @@ format:
     toc-depth: 3
     code-fold: true
     code-tools: true
+    code-copy: true
     embed-resources: true
-    fig-width: 8.5
+    grid:
+      body-width: 6.5in
     mermaid:
       theme: neutral
 execute:
   fig-format: svg
+  enabled: true
+knitr:
+  opts_chunk: 
+    out.width: "100%" # **display** plots across the available HTML body width (i.e. 6.5 in)
+    fig.height: 4 # **generate** plots that are 4in high
+    fig.width: 6.5 # **generate** plots that are 6.5in wide
