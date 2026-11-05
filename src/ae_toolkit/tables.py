@@ -3,7 +3,6 @@ from collections.abc import Mapping
 import pandas as pd
 from itables import show as _show
 
-
 TABLE_DEFAULTS = {
     "scrollX": True,
     "paging": False,

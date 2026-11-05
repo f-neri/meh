@@ -25,6 +25,7 @@ Both project environment files include these editable installations. Python chan
 
 ```python
 from ae_toolkit.tables import show_table
+
 show_table(df)
 show_table(df, options={"paging": True}, scrollX=False)
 ```
@@ -36,6 +37,7 @@ Precedence is shared defaults, then `options`, then keyword arguments.
 ```python
 from plotnine import ggplot, aes, geom_point
 from ae_toolkit.plotting import set_plot_theme, theme_ae
+
 set_plot_theme()  # Once per notebook; explicit opt-in.
 plot = ggplot(df, aes("x", "y")) + geom_point()
 # Override one plot:

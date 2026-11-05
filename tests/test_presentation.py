@@ -2,10 +2,12 @@ import unittest
 from unittest.mock import patch
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from plotnine import aes, geom_point, ggplot, theme_get, theme_set
+
 from ae_toolkit.plotting import set_plot_theme, theme_ae
 from ae_toolkit.tables import TABLE_DEFAULTS, show_table
 
@@ -28,7 +30,10 @@ class PresentationTests(unittest.TestCase):
         previous = theme_get()
         try:
             set_plot_theme()
-            plot = ggplot(pd.DataFrame({"x": [1, 2], "y": [3, 4]}), aes("x", "y")) + geom_point()
+            plot = (
+                ggplot(pd.DataFrame({"x": [1, 2], "y": [3, 4]}), aes("x", "y"))
+                + geom_point()
+            )
             figure = plot.draw()
             self.assertEqual(tuple(figure.get_size_inches()), (8.5, 5))
             figure = (plot + theme_ae(figure_size=(6, 4))).draw()

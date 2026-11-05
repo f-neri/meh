@@ -1,4 +1,5 @@
 """Opt-in plotnine styling shared by the analysis projects."""
+
 from plotnine import element_blank, element_text, theme, theme_minimal, theme_set
 
 
