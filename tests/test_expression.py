@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from ae_toolkit.expression import probes_to_genes
+from meh.expression import probes_to_genes
 
 
 @pytest.fixture

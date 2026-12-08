@@ -24,7 +24,7 @@ Both project environment files include these editable installations. Python chan
 ## Tables
 
 ```python
-from ae_toolkit.tables import show_table
+from meh.tables import show_table
 
 show_table(df)
 show_table(df, options={"paging": True}, scrollX=False)
@@ -36,7 +36,7 @@ Precedence is shared defaults, then `options`, then keyword arguments.
 
 ```python
 from plotnine import ggplot, aes, geom_point
-from ae_toolkit.plotting import set_plot_theme, theme_ae
+from meh.plotting import set_plot_theme, theme_ae
 
 set_plot_theme()  # Once per notebook; explicit opt-in.
 plot = ggplot(df, aes("x", "y")) + geom_point()
@@ -48,7 +48,7 @@ The minimal theme uses DejaVu Sans, a bottom legend, and 8.5 × 5 inch figures. 
 
 ## Quarto
 
-`src/ae_toolkit/quarto/defaults.yml` owns HTML table-of-contents, folding, embedded resources, and figure defaults. `styles.css` owns report CSS. Each project's `_quarto.yml` references these assets; notebook headers retain titles, authors, citations, and other analysis-specific metadata.
+`src/meh/quarto/defaults.yml` owns HTML table-of-contents, folding, embedded resources, and figure defaults. `styles.css` owns report CSS. Each project's `_quarto.yml` references these assets; notebook headers retain titles, authors, citations, and other analysis-specific metadata.
 
 Use ordinary `quarto render` commands from the activated analysis environment. No asset-copying or generated configuration step is required.
 

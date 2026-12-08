@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from plotnine import aes, geom_point, ggplot, theme_get, theme_set
 
-from ae_toolkit.plotting import set_plot_theme, theme_ae
-from ae_toolkit.tables import TABLE_DEFAULTS, show_table
+from meh.plotting import set_plot_theme, theme_ae
+from meh.tables import TABLE_DEFAULTS, show_table
 
 
 class PresentationTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class PresentationTests(unittest.TestCase):
         data = pd.DataFrame({"value": [1]})
         options = {"paging": True, "scrollX": True}
         before = TABLE_DEFAULTS.copy()
-        with patch("ae_toolkit.tables._show") as show:
+        with patch("meh.tables._show") as show:
             show_table(data, options=options, scrollX=False)
             show.assert_called_once_with(data, paging=True, scrollX=False)
             show.reset_mock()

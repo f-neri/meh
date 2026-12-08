@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ae-toolkit"
+name = "meh"
 version = "0.1.0"
 description = "Shared presentation helpers for adverse-event research projects"
 readme = "README.md"
@@ -23,7 +23,7 @@ dependencies = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-ae_toolkit = ["quarto/*.yml", "quarto/*.css"]
+meh = ["quarto/*.yml", "quarto/*.css"]
 
 [dependency-groups]
 dev = [

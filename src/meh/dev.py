@@ -7,7 +7,7 @@ from pathlib import Path
 def check_project(project_path: str | Path = ".") -> bool:
     """Sync a uv project, run checks, and print results. Return True if all pass.
 
-    The target project must include ae-toolkit (or the checking tools) in its
+    The target project must include meh (or the checking tools) in its
     dependencies. Output is printed for use in terminals and notebooks.
     """
 
