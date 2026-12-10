@@ -62,7 +62,29 @@ Then pin that tag in the project's `environment.yml`:
 
 ## Load
 
+### Read a table from file
+
+```python
+from meh.read_data import read_file
+
+df = read_file("data/samples.xlsx")
+df = read_file("data/expr.txt", delimiter=",")  # override the default tab
+```
+
+Picks the pandas reader from the file extension: `.parquet`, `.csv`, `.tsv`/`.txt` (tab-delimited by default), or `.xlsx`/`.xls`. Extra keyword arguments are passed to the pandas reader.
+
 ## Transform
+
+### Convert probe IDs to gene symbols
+
+```python
+from meh.expression import probes_to_genes
+
+genes = probes_to_genes(expr, "annotation.tsv")
+genes = probes_to_genes(expr, annot_df, collapse="maxvar")
+```
+
+Converts a samples × probes matrix (with an `RID` sample-ID column) into samples × gene symbols, using an annotation file or DataFrame with `ProbeName` and `GeneName` columns. Probes mapping to the same gene are averaged (`collapse="mean"`, default) or reduced to the most variable probe (`collapse="maxvar"`). Column names are configurable via `id_col`, `probe_col`, and `gene_col`.
 
 ## Visualize
 
