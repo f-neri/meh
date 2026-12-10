@@ -1,27 +1,72 @@
-# AE_toolkit
+# MEH: Most Elegant Helpers
 
-Shared presentation helpers for `expression_AE` and `AE_InformationCommons`.
+Shared helpers to load, transform, and plot data.
 
-## Development layout
+## Installation
 
-Keep the three repositories alongside one another:
+Add `meh` to the pip section of your project's `environment.yml`:
+
+```yaml
+dependencies:
+  - pip
+  - pip:
+      - meh @ git+https://github.com/f-neri/meh.git
+```
+
+Or install it directly:
+
+```bash
+pip install "git+https://github.com/f-neri/meh.git"
+```
+
+This installs the latest commit on `main`. An existing install is not updated automatically; to pull the latest:
+
+```bash
+pip install --upgrade --force-reinstall --no-deps "git+https://github.com/f-neri/meh.git"
+```
+
+## Developing meh alongside a project
+
+Keep the repositories side by side:
 
 ```text
 projects/
-  AE_toolkit/
-  expression_AE/
-  AE_InformationCommons/
+  meh/
+  project_repo/
 ```
 
-Inside each activated analysis environment, install from that analysis project root:
+From the activated project environment, install `meh` in editable mode on top of the GitHub install:
 
 ```bash
-python -m pip install -e ../AE_toolkit -e .
+pip install -e ../meh
 ```
 
-Both project environment files include these editable installations. Python changes take effect after reloading imports or restarting the kernel; Quarto reads current assets on each render. This is a local sibling-checkout workflow; the Python wheel includes the assets, but project Quarto configuration still expects the sibling checkout.
+Changes to `meh` take effect after reloading imports or restarting the kernel. No push or reinstall is needed.
 
-## Tables
+### Releasing a version
+
+At a project milestone (results shared, paper submitted), tag a release so the analysis can be reproduced exactly:
+
+```bash
+uv version --bump minor        # or patch / major
+git commit -am "Release vX.Y.Z"
+git tag vX.Y.Z
+git push && git push --tags
+```
+
+Then pin that tag in the project's `environment.yml`:
+
+```yaml
+      - meh @ git+https://github.com/f-neri/meh.git@vX.Y.Z
+```
+
+## Load
+
+## Transform
+
+## Visualize
+
+### Tables
 
 ```python
 from meh.tables import show_table
@@ -32,30 +77,49 @@ show_table(df, options={"paging": True}, scrollX=False)
 
 Precedence is shared defaults, then `options`, then keyword arguments.
 
-## Plotnine
+### Plotnine
 
 ```python
 from plotnine import ggplot, aes, geom_point
-from meh.plotting import set_plot_theme, theme_ae
+from meh.plotting import set_plot_theme, theme_meh
 
 set_plot_theme()  # Once per notebook; explicit opt-in.
 plot = ggplot(df, aes("x", "y")) + geom_point()
 # Override one plot:
-plot + theme_ae(base_size=14, figure_size=(8.5, 6))
+plot + theme_meh(base_size=14, figure_size=(8.5, 6))
 ```
-
-The minimal theme uses DejaVu Sans, a bottom legend, and 8.5 × 5 inch figures. It does not assign scientific color semantics or change matplotlib globally.
 
 ## Quarto
 
-`src/meh/quarto/defaults.yml` owns HTML table-of-contents, folding, embedded resources, and figure defaults. `styles.css` owns report CSS. Each project's `_quarto.yml` references these assets; notebook headers retain titles, authors, citations, and other analysis-specific metadata.
+`meh` ships two Quarto assets in `src/meh/quarto/`:
 
-Use ordinary `quarto render` commands from the activated analysis environment. No asset-copying or generated configuration step is required.
+- `defaults.yml` owns HTML table-of-contents, folding, embedded resources, and figure defaults.
+- `styles.css` owns report CSS.
 
-## Validation
+Notebook headers keep titles, authors, citations, and other analysis-specific metadata.
+
+### Copy the assets into a project
+
+From the project root, with the analysis environment activated:
 
 ```bash
-python -m unittest discover -s tests
+meh quarto              # copies into _meh/quarto/
+meh quarto path/to/dir  # copies into another folder (use . for the project root)
+meh quarto --force      # overwrites files that already exist
 ```
 
-Analysis-specific ingestion, cohort definitions, and models belong in the individual project packages.
+Existing files are skipped unless `--force` is given, so local edits are kept. Re-run with `--force` after updating `meh` to pull in new defaults.
+
+### Point `_quarto.yml` at the assets
+
+```yaml
+metadata-files:
+  - _meh/quarto/defaults.yml
+format:
+  html:
+    css: _meh/quarto/styles.css
+```
+
+After copying, `meh quarto` checks the nearest `_quarto.yml` (in the destination folder or above it). If `metadata-files` or `format > html > css` don't include the copied files, or no `_quarto.yml` exists, it prints a warning with the exact settings to add. Paths are relative to `_quarto.yml`'s folder.
+
+Then render as usual with `quarto render`.

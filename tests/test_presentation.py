@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from plotnine import aes, geom_point, ggplot, theme_get, theme_set
 
-from meh.plotting import set_plot_theme, theme_ae
+from meh.plotting import set_plot_theme, theme_meh
 from meh.tables import TABLE_DEFAULTS, show_table
 
 
@@ -36,7 +36,7 @@ class PresentationTests(unittest.TestCase):
             )
             figure = plot.draw()
             self.assertEqual(tuple(figure.get_size_inches()), (8.5, 5))
-            figure = (plot + theme_ae(figure_size=(6, 4))).draw()
+            figure = (plot + theme_meh(figure_size=(6, 4))).draw()
             self.assertEqual(tuple(figure.get_size_inches()), (6, 4))
         finally:
             theme_set(previous)
