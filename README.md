@@ -86,6 +86,31 @@ genes = probes_to_genes(expr, annot_df, collapse="maxvar")
 
 Converts a samples × probes matrix (with an `RID` sample-ID column) into samples × gene symbols, using an annotation file or DataFrame with `ProbeName` and `GeneName` columns. Probes mapping to the same gene are averaged (`collapse="mean"`, default) or reduced to the most variable probe (`collapse="maxvar"`). Column names are configurable via `id_col`, `probe_col`, and `gene_col`.
 
+## Grid analysis
+
+Run a workflow across every combination of inputs. Each row of the `analysis` DataFrame is one combination; each column is an input or a step's output, and cells can hold any object, including DataFrames.
+
+```python
+from functools import partial
+from meh.grid_analysis import add_input, add_step, failed
+
+analysis = pd.DataFrame({"dataset": ["a", "b"], "expression_df": [expr_a, expr_b]})
+analysis = add_input(analysis, "arm_keywords", [["pembro"], None])  # 2 x 2 = 4 rows
+
+# filter_step is your own function: filter_step(expression, arm_keywords, safety)
+analysis = add_step(
+    analysis,
+    ["filtered_df", "n_patients"],         # one column per returned item
+    partial(filter_step, safety=safety),   # data shared by all rows
+    expression="expression_df",            # function argument = column name
+    arm_keywords="arm_keywords",
+)
+
+analysis[failed(analysis, "n_patients")]   # rows where the step failed
+```
+
+If a step raises, the exception is stored as that row's output and later steps that use it skip the row. Inspect one with `traceback.print_exception(err)`, or pass `raise_errors=True` to crash normally while developing a step.
+
 ## Visualize
 
 ### Tables
