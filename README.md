@@ -60,6 +60,19 @@ Then pin that tag in the project's `environment.yml`:
       - meh @ git+https://github.com/f-neri/meh.git@vX.Y.Z
 ```
 
+## Project setup
+
+From the project root, create `data/` and `output/` and keep them out of git:
+
+```bash
+meh setup               # current folder
+meh setup path/to/dir   # another project root
+```
+
+This creates the two folders if they don't exist, each with an empty `.gitkeep` file (so that fresh clones have the folders too), and adds `data/*` and `output/*` to `.gitignore` (keeping `.gitkeep` files trackable). Rules you already have are kept, and only what is missing is added: for example, plain `data/` also gets `!/data/`, `data/*` and `!data/.gitkeep`, because git skips exceptions inside a folder that is itself ignored. Add your own exceptions below those rules, e.g. `!data/README.md`.
+
+If ignored files in these folders are already tracked, the command untracks them. They stay on your disk, and the removal is staged for you to commit. **They also remain in the git history**, so the command prints a warning with the steps to remove them from there before the repository is made public.
+
 ## Load
 
 ### Read a table from file
