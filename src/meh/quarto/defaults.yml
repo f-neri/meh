@@ -1,3 +1,5 @@
+project:
+  output-dir: output
 date-format: "MMMM D, YYYY"
 format:
   html:
